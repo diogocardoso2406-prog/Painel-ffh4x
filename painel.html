@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Painel Avançado</title>
+
+<style>
+body {
+  background: #000;
+  font-family: Arial;
+  margin: 0;
+}
+
+.painel {
+  position: fixed;
+  top: 5%;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  background: #111;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  border: 2px solid #a020f0;
+  box-shadow: 0 0 20px #a020f0;
+  overflow-y: auto;
+}
+
+/* Abas */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+}
+
+.tab {
+  padding: 8px;
+  cursor: pointer;
+  color: #aaa;
+  font-weight: bold;
+}
+
+.tab.active {
+  color: #a020f0;
+  border-bottom: 2px solid #a020f0;
+}
+
+/* Conteúdo */
+.conteudo {
+  display: none;
+}
+
+.conteudo.active {
+  display: block;
+}
+
+/* Opções */
+.opcao {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.opcao input {
+  margin-right: 10px;
+  accent-color: #a020f0;
+  transform: scale(1.3);
+}
+
+/* Slider */
+input[type="range"] {
+  width: 100%;
+  height: 25px;
+}
+
+/* Botão */
+.botao {
+  width: 100%;
+  padding: 10px;
+  background: #a020f0;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.color-picker {
+  width: 100%;
+  height: 40px;
+  border: none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="painel" id="painel">
+
+  <!-- Abas -->
+  <div class="tabs">
+    <div class="tab active" onclick="trocarAba('esp', this)">ESP</div>
+    <div class="tab" onclick="trocarAba('aim', this)">AIM</div>
+    <div class="tab" onclick="trocarAba('player', this)">PLAYER</div>
+    <div class="tab" onclick="trocarAba('config', this)">CONFIG</div>
+  </div>
+
+  <!-- ESP -->
+  <div id="esp" class="conteudo active">
+    <div class="opcao"><input type="checkbox"> ESP Linha</div>
+    <div class="opcao"><input type="checkbox"> ESP Caixa</div>
+    <div class="opcao"><input type="checkbox"> ESP Vida</div>
+    <div class="opcao"><input type="checkbox"> ESP Nome</div>
+  </div>
+
+  <!-- AIM -->
+  <div id="aim" class="conteudo">
+    <p>FOV: <span id="fovValue">90</span></p>
+    <input type="range" id="fovSlider" min="1" max="600" value="90">
+
+    <div class="opcao"><input type="checkbox"> Aim Assist</div>
+    <div class="opcao"><input type="checkbox"> Aim Suave</div>
+    <div class="opcao"><input type="checkbox"> Auto Head</div>
+  </div>
+
+  <!-- PLAYER -->
+  <div id="player" class="conteudo">
+    <div class="opcao"><input type="checkbox"> Velocidade</div>
+    <div class="opcao"><input type="checkbox"> Pular Alto</div>
+    <div class="opcao"><input type="checkbox"> Invisível</div>
+    <div class="opcao"><input type="checkbox"> Teleporte</div>
+  </div>
+
+  <!-- CONFIG -->
+  <div id="config" class="conteudo">
+    <p>Cor do painel:</p>
+    <input type="color" class="color-picker" id="colorPicker">
+
+    <button class="botao" onclick="abrirFreeFire()">Abrir Free Fire</button>
+  </div>
+
+</div>
+
+<script>
+// corrigido troca de abas
+function trocarAba(id, el) {
+  document.querySelectorAll(".conteudo").forEach(c => c.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+  el.classList.add("active");
+}
+
+// FOV funcionando
+let slider = document.getElementById("fovSlider");
+let texto = document.getElementById("fovValue");
+
+slider.addEventListener("input", function() {
+  texto.innerText = slider.value;
+});
+
+// cor total
+let colorPicker = document.getElementById("colorPicker");
+
+colorPicker.addEventListener("input", function() {
+  let cor = colorPicker.value;
+
+  let painel = document.getElementById("painel");
+
+  painel.style.background = cor;
+  painel.style.borderColor = cor;
+  painel.style.boxShadow = "0 0 25px " + cor;
+
+  document.body.style.background = cor;
+
+  document.querySelectorAll("input[type='checkbox']").forEach(el => {
+    el.style.accentColor = cor;
+  });
+});
+
+// botão abrir jogo
+function abrirFreeFire() {
+  alert("Enjetar funções...");
+  window.location.href = "https://play.google.com/store/apps/details?id=com.dts.freefireth";
+}
+</script>
+
+</body>
+</html>
